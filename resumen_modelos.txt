@@ -1,51 +1,50 @@
 RESUMEN DEL PROYECTO DE MACHINE LEARNING
 =============================================
 
-DATASET Y PREPROCESAMIENTO
+1. INFORMACIÓN DEL DATASET
+Dataset: Palmer Penguins
 Fuente: https://huggingface.co/datasets/methodidacte/penguins
 Filas originales: 344
 Columnas originales: 17
-Filas después de la limpieza: 342
+Filas después del preprocesamiento: 342
 Columnas seleccionadas: 5
-Filas eliminadas: 2
+Filas eliminadas por valores faltantes: 2
 Duplicados originales: 0
 Valores faltantes finales: 0
 
-MODELO DE REGRESIÓN LINEAL
-Objetivo: predecir el peso en gramos.
-Variables: Culmen Length (mm), Culmen Depth (mm), Flipper Length (mm)
-Algoritmo: LinearRegression.
+2. MODELO DE REGRESIÓN LINEAL
+Objetivo: predecir el peso del pingüino en gramos.
+Variables predictoras: longitud y profundidad del pico, y longitud de las aletas.
 División: 80% entrenamiento y 20% prueba.
 Semilla aleatoria: 42.
+Algoritmo: LinearRegression.
 Registros de entrenamiento: 273
 Registros de prueba: 69
 MAE: 282.89 gramos
 RMSE: 349.98 gramos
 R²: 0.7829
-Interpretación del MAE: el error absoluto medio es de aproximadamente 282.89 gramos.
-Interpretación del RMSE: el error cuadrático medio expresado en la escala original es de aproximadamente 349.98 gramos. Esta métrica penaliza más los errores grandes.
 Intercepto: -6233.3410
 Coeficiente de Culmen Length (mm): 2.4640
 Coeficiente de Culmen Depth (mm): 13.1467
 Coeficiente de Flipper Length (mm): 50.2640
 
-Interpretación: R² indica la proporción de variación del peso explicada por el modelo en los datos de prueba.
+Interpretación: el modelo explica aproximadamente el 78.29% de la variación del peso en los datos de prueba. El MAE representa el error absoluto medio en gramos.
 
-MODELO DE CLASIFICACIÓN
-Objetivo: predecir la especie.
+3. MODELO DE CLASIFICACIÓN
+Objetivo: predecir la especie del pingüino.
+Variables predictoras: longitud y profundidad del pico, y longitud de las aletas.
 Algoritmo: RandomForestClassifier.
-Parámetro configurado: random_state=42.
-Parámetro n_estimators: 100 árboles (valor predeterminado).
-Otros parámetros: valores predeterminados de Scikit-learn.
-Parámetro configurado: random_state=42.
-División: 80% entrenamiento y 20% prueba, estratificada.
+Parámetro configurado: random_state=42; los demás parámetros usan sus valores predeterminados.
+División: 80% entrenamiento y 20% prueba, con estratificación por especie.
 Registros de entrenamiento: 273
 Registros de prueba: 69
-Exactitud: 1.0000
+Exactitud (accuracy): 1.0000
+
 Matriz de confusión:
 [[30  0  0]
  [ 0 14  0]
  [ 0  0 25]]
+
 Reporte de clasificación:
                                            precision    recall  f1-score   support
 
@@ -57,7 +56,9 @@ Chinstrap penguin (Pygoscelis antarctica)       1.00      1.00      1.00        
                                 macro avg       1.00      1.00      1.00        69
                              weighted avg       1.00      1.00      1.00        69
 
-CONCLUSIONES Y LIMITACIONES
-Se entrenaron modelos para estimar el peso y clasificar la especie. Los resultados corresponden a una división específica de los datos. Se recomienda evaluar los modelos con validación cruzada y nuevos datos.
+Interpretación: la exactitud indica la proporción de especies clasificadas correctamente en los datos de prueba. Un resultado perfecto en esta prueba no garantiza el mismo rendimiento con datos nuevos; sería conveniente aplicar validación cruzada.
 
-Fecha de generación: 2026-10-25 19:23:46
+4. CONCLUSIONES Y LIMITACIONES
+Se prepararon 342 registros y se seleccionaron cinco columnas relevantes. Se eliminaron dos registros por valores faltantes en las variables seleccionadas. La regresión permite estimar el peso y la clasificación identificar la especie. Los resultados dependen de las variables seleccionadas y de la división de los datos. Se recomienda evaluar los modelos con validación cruzada y nuevos datos.
+
+Fecha de generación: 2026-11-26 21:57:30
